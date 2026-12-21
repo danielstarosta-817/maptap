@@ -136,8 +136,12 @@ def build(recs, archive, world):
     present = [p for p in PLAYERS if any(r["who"] == p for r in recs)]
 
     # ---- per player, all time
-    st = {p: dict(w=0, tie=0, gp=0, tot=0, h=0, pod=0, g950=0, s800=0,
+    st = {p: dict(w=0, wa=0, ga=0, tie=0, gp=0, tot=0, h=0, pod=0, g950=0, s800=0,
                   best=0, worst=9999, streak=0, run=0) for p in present}
+    first = {}  # first day each player posted a score
+    for day in days:
+        for who in by_day[day]:
+            first.setdefault(who, day)
     for day in days:
         table = by_day[day]
         top = max(x["total"] for x in table.values())
@@ -163,10 +167,15 @@ def build(recs, archive, world):
                 s["pod"] += 1
             if len(x["legs"]) == 5:
                 s["h"] += sum(1 for v in x["legs"] if v == 100)
+        full = len(table) > 1 and all(w in table for w in present if first[w] <= day)
         for who in present:
             s = st[who]
+            if full and who in table:
+                s["ga"] += 1  # full-attendance days this player played
             if who in winners:
                 s["w"] += 1
+                if len(table) > 1 and all(w in table for w in present if first[w] <= day):  # everyone already playing posted
+                    s["wa"] += 1
                 if len(winners) > 1:
                     s["tie"] += 1
                 s["run"] += 1
@@ -175,7 +184,7 @@ def build(recs, archive, world):
                 s["run"] = 0
 
     all_rows = sorted(
-        [dict(p=p, w=st[p]["w"], tie=st[p]["tie"], gp=st[p]["gp"], h=st[p]["h"],
+        [dict(p=p, w=st[p]["w"], wa=st[p]["wa"], ga=st[p]["ga"], tie=st[p]["tie"], gp=st[p]["gp"], h=st[p]["h"],
               pod=st[p]["pod"], g950=st[p]["g950"], s800=st[p]["s800"],
               best=st[p]["best"], worst=st[p]["worst"],
               avg=round(st[p]["tot"] / st[p]["gp"], 1)) for p in present],
@@ -293,8 +302,8 @@ def render_block(b, days):
     L = []
     L.append("const ALL=[")
     for r in b["all_rows"]:
-        L.append(" {p:%s,w:%d,tie:%d,gp:%d,h:%d,pod:%d,g950:%d,s800:%d,best:%d,worst:%d,avg:%s},"
-                 % (js(r["p"]), r["w"], r["tie"], r["gp"], r["h"], r["pod"], r["g950"],
+        L.append(" {p:%s,w:%d,wa:%d,ga:%d,tie:%d,gp:%d,h:%d,pod:%d,g950:%d,s800:%d,best:%d,worst:%d,avg:%s},"
+                 % (js(r["p"]), r["w"], r["wa"], r["ga"], r["tie"], r["gp"], r["h"], r["pod"], r["g950"],
                     r["s800"], r["best"], r["worst"], r["avg"]))
     L[-1] = L[-1].rstrip(",")
     L.append("];")
