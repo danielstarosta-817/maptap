@@ -1338,6 +1338,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <ol class="bwins"><li><div class="bw-h"><b>4 Dec</b><span>849</span><em>+3 on Danny</em></div><div class="bw-c">Kampala, Huancayo, Arusha, Pontianak, Flying Fish Cove</div><p>Pontianak sits almost exactly on the equator, with a monument to prove it. Flying Fish Cove on Christmas Island hosts the red crab migration, millions of crabs crossing roads to the sea. Huancayo is up in the Andes at about 3,260 m.</p></li><li><div class="bw-h"><b>9 Nov</b><span>934</span><em>+2 on Drew</em></div><div class="bw-c">Brussels, Moscow, Santa Fe (Argentina), Erfurt, Jiaxing</div><p>The Santa Fe was the Argentine one, not New Mexico. Jiaxing is where the first congress of the Chinese Communist Party finished its meeting on a boat on South Lake in 1921. Erfurt has a medieval bridge lined with houses.</p></li><li><div class="bw-h"><b>2 Nov</b><span>949</span><em>+2 on Brian</em></div><div class="bw-c">Mexico City, Rotterdam, Olympia, Lincoln, Chifeng</div><p>Lincoln Cathedral was the tallest building in the world for over 200 years, until its spire fell in 1548. Mexico City is built on the drained bed of a lake and is still sinking. Rotterdam is Europe's biggest port.</p></li><li><div class="bw-h"><b>30 Oct</b><span>941</span><em>+33 on Drew</em></div><div class="bw-c">Antananarivo, Miyazaki, Dayton, Hefei, Jinja</div><p>The comeback win after four months without one. Jinja is where the White Nile leaves Lake Victoria. Dayton is the Wright brothers' hometown. Antananarivo was also in his 28 March win.</p></li><li><div class="bw-h"><b>26 Jun</b><span>853</span><em>+27 on Zach</em></div><div class="bw-c">Glasgow, Berlin, Toronto, Accra, Port Vila</div><p>Port Vila is the capital of Vanuatu, the country where bungee jumping descends from a land-diving ritual. The CN Tower in Toronto was the world's tallest freestanding structure for 32 years.</p></li><li><div class="bw-h"><b>14 Jun</b><span>966</span><em>+2 on Gabe</em></div><div class="bw-c">Knoxville, Paris, Amsterdam, Frankfurt, Ryazan</div><p>The closest solo win: two points. Ryazan is Ivan Pavlov's hometown. Knoxville hosted the 1982 World's Fair and kept the Sunsphere.</p></li><li><div class="bw-h"><b>22 May</b><span>821</span><em>+66 on Luke</em></div><div class="bw-c">Chamberlain Basin, Yellowstone, Singapore, Xi'an, Ascension Island</div><p>A rough day for everyone else: second place scored 755. Ascension Island is a volcanic speck in the mid-Atlantic with no native population. Chamberlain Basin is deep inside the biggest wilderness in the lower 48.</p></li><li><div class="bw-h"><b>9 May</b><span>970</span><em>+15 on Zach</em></div><div class="bw-c">Mauna Loa, Porto, Wellington, St Peter Port, Novosibirsk</div><p>The Mauna Loa Observatory has measured atmospheric CO&#8322; since 1958. Wellington is the world's southernmost national capital. Novosibirsk is the biggest city in Siberia.</p></li><li><div class="bw-h"><b>1 May</b><span>878</span><em>+76 on Drew</em></div><div class="bw-c">Memphis, Hilo, Luxor, Peshawar, Port Hedland</div><p>The biggest margin of all eleven. Port Hedland ships more tonnage than almost any port on earth, nearly all iron ore. Peshawar sits at the foot of the Khyber Pass and is among the oldest cities in South Asia.</p></li><li><div class="bw-h"><b>29 Apr</b><span>959</span><em>tied with Brian</em></div><div class="bw-c">Phoenix, Stockholm, Oslo, Stuttgart, Kagoshima</div><p>The one shared win. Kagoshima lives under the Sakurajima volcano, which dusts the city with ash. Stuttgart is home to both Mercedes-Benz and Porsche.</p></li><li><div class="bw-h"><b>28 Mar</b><span>857</span><em>+16 on Gabe</em></div><div class="bw-c">San Francisco, Albuquerque, Three Mile Island, Antananarivo, Vladivostok</div><p>The first one. Three Mile Island was the 1979 partial meltdown. Vladivostok is the end of the Trans-Siberian railway, 9,289 km from Moscow.</p></li></ol>
   </details>
 
+  <details class="sub" id="harris-sec" open>
+    <summary class="sechead"><h2>The many ways Harris is losing</h2><span class="note" id="harris-note">cuts of the data where Brian is not first</span><span class="chev" aria-hidden="true"></span></summary>
+    <p class="method"><span>Brian leads the all-time table on wins, win rate and 100s. Here is everything else, recalculated from the same scores every time the page is rebuilt. A cut only appears if Brian is not first in it.</span></p>
+    <ol class="bwins" id="harris-list"></ol>
+  </details>
+
   <h3 class="mapself">The territory map</h3>
   <div class="maplegend" id="maplegend2"></div>
   <div class="mapcard" id="lmap2card">
@@ -1676,6 +1682,49 @@ const TERR=[
 const SERIES={}; Object.entries(RAW).forEach(([k,s])=>{
   SERIES[k]=Array.from({length:NDAYS},(_,i)=>{const v=+s.slice(i*3,i*3+3); return v?v:null;});
 });
+/* ---- the many ways Harris is losing: every cut computed from SERIES, shown only if Brian is not first ---- */
+(function(){
+  const names=ORDER.filter(n=>SERIES[n]), N=NDAYS;
+  const dJoin=Math.round((new Date(2026,7,13)-DAY0)/864e5);
+  const win=(a,b)=>{ // per player: games, wins, scores, in days [a,b)
+    const o={}; names.forEach(n=>o[n]={g:0,w:0,s:[]});
+    for(let d=Math.max(a,0); d<Math.min(b,N); d++){
+      let top=0; names.forEach(n=>{const v=SERIES[n][d]; if(v&&v>top) top=v;});
+      if(!top) continue;
+      names.forEach(n=>{const v=SERIES[n][d]; if(!v) return; const x=o[n]; x.g++; x.s.push(v); if(v===top) x.w++;});
+    }
+    return o;
+  };
+  const mean=s=>s.reduce((x,y)=>x+y,0)/s.length;
+  const cuts=[
+    {t:"Average score",w:"all time",a:0,min:30,f:x=>mean(x.s),fmt:v=>v.toFixed(1)},
+    {t:"Average score",w:"since 13 Aug",a:dJoin,min:20,f:x=>mean(x.s),fmt:v=>v.toFixed(1)},
+    {t:"Average score",w:"last 90 days",a:N-90,min:30,f:x=>mean(x.s),fmt:v=>v.toFixed(1)},
+    {t:"Average score",w:"last 60 days",a:N-60,min:20,f:x=>mean(x.s),fmt:v=>v.toFixed(1)},
+    {t:"Average score",w:"last 30 days",a:N-30,min:10,f:x=>mean(x.s),fmt:v=>v.toFixed(1)},
+    {t:"Wins",w:"last 30 days",a:N-30,min:10,f:x=>x.w,fmt:v=>String(v)},
+    {t:"Wins",w:"last 60 days",a:N-60,min:20,f:x=>x.w,fmt:v=>String(v)},
+    {t:"Win rate",w:"last 30 days",a:N-30,min:10,f:x=>100*x.w/x.g,fmt:v=>v.toFixed(1)+"%"},
+    {t:"Win rate",w:"last 60 days",a:N-60,min:20,f:x=>100*x.w/x.g,fmt:v=>v.toFixed(1)+"%"},
+    {t:"Fewest bad days (under 800)",w:"all time",a:0,min:30,f:x=>-100*x.s.filter(v=>v<800).length/x.g,fmt:v=>(-v).toFixed(1)+"%"},
+    {t:"Best worst day",w:"all time",a:0,min:30,f:x=>Math.min.apply(null,x.s),fmt:v=>String(v)}
+  ];
+  const rows=[];
+  cuts.forEach(c=>{
+    const o=win(c.a,N), rk=names.filter(n=>o[n].g>=c.min).map(n=>({n:n,v:c.f(o[n])}))
+      .sort((p,q)=>q.v-p.v);
+    const i=rk.findIndex(r=>r.n==="Brian");
+    if(i<=0 || rk[0].v===rk[i].v) return;   // first, tied for first, or not enough games
+    const th=["st","nd","rd","th","th","th","th"][i];
+    rows.push('<li><div class="bw-h"><b>'+c.t+'</b><span>'+rk[0].n+' '+c.fmt(rk[0].v)+'</span><em>'+c.w+'</em></div>'
+      +'<p>'+rk.slice(0,3).map(r=>r.n+' '+c.fmt(r.v)).join(", ")
+      +(i>2?', ... Brian '+c.fmt(rk[i].v):'')+'. Brian is <b>'+(i+1)+th+'</b> of '+rk.length+'.</p></li>');
+  });
+  const sec=document.getElementById("harris-sec");
+  if(!rows.length){ sec.hidden=true; return; }
+  document.getElementById("harris-list").innerHTML=rows.join("");
+  document.getElementById("harris-note").textContent=rows.length+" cuts where Brian is not first";
+})();
 const OWNCOL={Brian:"var(--o-brian)",Gabe:"var(--o-gabe)",Drew:"var(--o-drew)",Zach:"var(--o-zach)",
  Brett:"var(--o-brett)",Luke:"var(--o-luke)",Danny:"var(--o-danny)"};
 const PCOL=OWNCOL;
