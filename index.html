@@ -768,6 +768,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
   tbody tr.me td:first-child{color:var(--accent); box-shadow:inset 3px 0 0 var(--accent)}
   td.key,th.key{background:var(--key-bg)}
   td.key{color:var(--ink); font-weight:600}
+  thead th.ep{font-size:9px; letter-spacing:.06em; padding-left:6px; padding-right:6px; white-space:normal; line-height:1.25; min-width:62px}
+  tbody td.ep{font-size:12px; font-weight:400; color:var(--ink-3); padding-left:6px; padding-right:6px}
   td.kw{font-family:Archivo,sans-serif !important; font-weight:700; font-size:17px}
   th.key{color:var(--ink-2)}
   td.wins{font-family:Archivo,sans-serif !important; font-weight:700; font-size:17px}
@@ -1318,9 +1320,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <thead>
           <tr>
             <th colspan="2" class="l">Player</th>
-            <th class="key">Overall&nbsp;wins*</th><th class="key">Total&nbsp;100s</th><th class="key">Average&nbsp;score</th>
-            <th>Played</th><th>Win&nbsp;rate</th><th>Top&nbsp;3</th><th>950+</th><th>Sub&nbsp;800</th>
-            <th>Best</th><th>Worst</th><th class="key">Everyone-plays wins**</th><th class="key">Everyone-plays win&nbsp;rate**</th>
+            <th class="key">Overall&nbsp;wins*</th><th class="ep">Everyone plays&nbsp;wins**</th><th class="key">Total&nbsp;100s</th><th class="key">Average&nbsp;score</th>
+            <th>Played</th><th>Win&nbsp;rate</th><th class="ep">Everyone plays&nbsp;win&nbsp;%**</th><th>Top&nbsp;3</th><th>950+</th><th>Sub&nbsp;800</th>
+            <th>Best</th><th>Worst</th>
           </tr>
         </thead>
         <tbody id="allrows"></tbody>
@@ -2088,12 +2090,14 @@ document.getElementById("allrows").innerHTML=ALL.map((r,i)=>`
     <td class="pos">${i+1}</td>
     <td>${r.p}</td>
     <td class="key kw">${r.w}</td>
+    <td class="ep">${r.wa}</td>
     <td class="key">${r.h}</td>
     <td class="key">${r.avg.toFixed(1)}</td>
     <td class="dim">${r.gp}</td>
     <td>${(100*r.w/r.gp).toFixed(1)}%</td>
+    <td class="ep">${(100*r.wa/r.ga).toFixed(1)}%</td>
     <td class="dim">${r.pod}</td><td class="dim">${r.g950}</td><td class="dim">${r.s800}</td>
-    <td>${r.best}</td><td class="dim">${r.worst}</td><td class="key kw">${r.wa}</td><td class="key">${(100*r.wa/r.ga).toFixed(1)}%</td>
+    <td>${r.best}</td><td class="dim">${r.worst}</td>
   </tr>`).join("");
 
 document.getElementById("h2hrows").innerHTML=ORDER.map(a=>`
