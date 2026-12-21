@@ -190,6 +190,81 @@ def build(recs, archive, world):
               avg=round(st[p]["tot"] / st[p]["gp"], 1)) for p in present],
         key=lambda r: -r["w"])
 
+    # ---- hail Marys: a high tap on a place the rest of the group mostly missed
+    hail = []
+    hail_n = {p: 0 for p in present}
+    for day in days:
+        names = archive.get(day.isoformat()) if archive else None
+        if not names:
+            continue
+        rs = [r for r in by_day[day].values() if len(r["legs"]) == 5]
+        for i in range(5):
+            for r in rs:
+                others = [o["legs"][i] for o in rs if o is not r]
+                if len(others) < 4:
+                    continue
+                med = sorted(others)[len(others) // 2] if len(others) % 2 else \
+                    (sorted(others)[len(others) // 2 - 1] + sorted(others)[len(others) // 2]) / 2.0
+                hail_n[r["who"]] += 1
+                if r["legs"][i] >= 85 and med <= 55:
+                    hail.append([r["who"], names[i], day.strftime("%-d %b"), r["legs"][i],
+                                 med, len(others)])
+    hail.sort(key=lambda h: (-h[3], h[4]))
+
+    # ---- worst guesses (accuracy <= 20) and Luke's worst days
+    def med_of(v):
+        v = sorted(v); n = len(v)
+        return v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2.0
+    bad, bad_n = [], {p: [0, 0, 0] for p in present}   # under 10, 20 or less, rounds
+    for day in days:
+        names = archive.get(day.isoformat()) if archive else None
+        if not names or len(names) != 5:
+            continue
+        rs = [r for r in by_day[day].values() if len(r["legs"]) == 5]
+        for i in range(5):
+            for r in rs:
+                v = r["legs"][i]
+                bad_n[r["who"]][2] += 1
+                if v < 10:
+                    bad_n[r["who"]][0] += 1
+                if v <= 20:
+                    bad_n[r["who"]][1] += 1
+                    others = [o["legs"][i] for o in rs if o is not r]
+                    bad.append([r["who"], names[i], day.strftime("%-d %b"), i + 1, v,
+                                med_of(others) if len(others) >= 3 else None])
+    try:  # approximate coordinates, hand-kept, only for drawing the distance rings
+        with open(os.path.join(HERE, "data", "places.json"), encoding="utf-8") as fh:
+            places = json.load(fh)
+    except OSError:
+        places = {}
+    for row in bad:
+        row.extend(places.get(row[1], [None, None]))
+    bad.sort(key=lambda x: (x[4], x[0]))
+
+    last_p = {p: [0, 0] for p in present}   # days finishing last, days played (5+ players)
+    luke = []
+    for day in days:
+        t = by_day[day]
+        if len(t) < 5:
+            continue
+        lo = min(x["total"] for x in t.values())
+        hi = max(x["total"] for x in t.values())
+        win = [w for w, x in t.items() if x["total"] == hi]
+        for who, x in t.items():
+            last_p[who][1] += 1
+            if x["total"] == lo:
+                last_p[who][0] += 1
+        if "Luke" in t:
+            lk = t["Luke"]
+            row = [day.strftime("%-d %b"), lk["total"], win[0], hi, hi - lk["total"], len(t), "", 0]
+            names = archive.get(day.isoformat()) if archive else None
+            if names and len(names) == 5 and len(lk["legs"]) == 5:
+                j = min(range(5), key=lambda k: lk["legs"][k])
+                row[6], row[7] = names[j], lk["legs"][j]
+            luke.append(row)
+    luke.sort(key=lambda r: -r[4])
+    luke = luke[:8]
+
     # ---- head to head
     h2h = {}
     for a in present:
@@ -293,7 +368,7 @@ def build(recs, archive, world):
     return dict(days=days, by_day=by_day, present=present, all_rows=all_rows, h2h=h2h,
                 streaks=streaks,
                 raw=raw, era=era, hard=hard, ours=ours, glob=glob,
-                timing=timing, clock=clock)
+                timing=timing, clock=clock, hail=hail, hail_n=hail_n, bad=bad, bad_n=bad_n, last_p=last_p, luke=luke)
 
 
 # --------------------------------------------------------------------------- output
@@ -327,6 +402,12 @@ def render_block(b, days):
              % (len(days), days[0].year, days[0].month - 1, days[0].day))
     L.append("const STREAK=" + js(b["streaks"]) + ";")
     L.append("const TIMING=" + js(b["timing"]) + ";")
+    L.append("const HAIL=" + js(b["hail"]) + ";")
+    L.append("const HAILN=" + js(b["hail_n"]) + ";")
+    L.append("const BAD=" + js(b["bad"]) + ";")
+    L.append("const BADN=" + js(b["bad_n"]) + ";")
+    L.append("const LASTP=" + js(b["last_p"]) + ";")
+    L.append("const LUKE=" + js(b["luke"]) + ";")
     L.append("const CLOCK=" + js(b["clock"]) + ";")
     L.append("const ROUNDPOS={global:%s, ours:%s};" % (js(b["glob"]), js(b["ours"])))
     L.append("const HARD=[")

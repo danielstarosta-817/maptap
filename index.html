@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Maptap standings for a seven-player WhatsApp group: 1476 scores across 272 daily puzzles, a shaded-relief map of who is strongest in each region, and a builder for custom five-place rounds.">
+<meta name="description" content="Maptap standings for a seven-player WhatsApp group: 1485 scores across 274 daily puzzles, a shaded-relief map of who is strongest in each region, and a builder for custom five-place rounds.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%20100%27%3E%3Ctext%20y=%27.9em%27%20font-size=%2790%27%3E%F0%9F%97%BA%3C/text%3E%3C/svg%3E">
 <style>
   html,body{margin:0}
@@ -941,6 +941,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .bw-c{font-size:13px; opacity:.7; margin:2px 0 6px}
   .bwins p{margin:0; font-size:14px; line-height:1.45}
   #byo[hidden]{display:none}
+  .bwins p.clue{margin-top:6px; padding-top:6px; border-top:1px dashed var(--contour); font-size:13px; opacity:.85}
+  .bwins p.theory{font-style:italic; border-top:0; margin-top:2px; padding-top:0}
   .hrounds{list-style:none; margin:0; padding:0; display:grid; gap:8px;
     grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
   .gamewin .hround{
@@ -1242,7 +1244,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
     #lmap{height:clamp(260px,62vw,360px)}
     #lmap2{height:clamp(210px,52vw,300px)}
-    #gmapwrap{height:clamp(260px,62vw,380px)}
+      #gmapwrap{height:clamp(260px,62vw,380px)}
     .mapctl{gap:8px}
     .gamewin{padding:12px 12px 16px; border-radius:10px}
   }
@@ -1282,9 +1284,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   <div class="mast">
     <div class="coords">
-      <span class="eyebrow">maptap.gg &nbsp;&#183;&nbsp; 272 daily puzzles</span>
-      <span class="eyebrow">23 Mar 2026 &rarr; 19 Dec 2026</span>
-      <span class="eyebrow">1476 scores &middot; 830 rounds placed</span>
+      <span class="eyebrow">maptap.gg &nbsp;&#183;&nbsp; 274 daily puzzles</span>
+      <span class="eyebrow">23 Mar 2026 &rarr; 21 Dec 2026</span>
+      <span class="eyebrow">1485 scores &middot; 830 rounds placed</span>
     </div>
     <h1>Maptap Standings</h1>
     <p class="lede">Every score anyone posted to the group since day one, recounted from the chat, updated when Danny remembers. <b>Pick a name and the whole page follows you.</b></p>
@@ -1314,7 +1316,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <p class="method" id="focusnote" hidden></p>
   </details>
   <details class="sub" open>
-    <summary class="sechead"><h2>All time</h2><span class="note">Mar 23 &#8211; Dec 19 &#183; ranked by wins</span><span class="chev" aria-hidden="true"></span></summary>
+    <summary class="sechead"><h2>All time</h2><span class="note">Mar 23 &#8211; Dec 21 &#183; ranked by wins</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="scroller">
       <table>
         <thead>
@@ -1330,12 +1332,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
     </div>
     <p class="method"><span>*A win goes to the highest <b>Final score</b> of the day; on a tie, everyone at the top gets one. **Same rule, but only counting days when everyone who had already started playing posted a score (Luke from 22 May, Danny from 13 Aug), so nobody wins by being the only one who showed up. Its win rate divides by those days only.</span></p>
 
-  </details>
-
-  <details class="sub" id="brett" open>
-    <summary class="sechead"><h2>Brett wins</h2><span class="note">11 days, one of them shared &#183; newest first</span><span class="chev" aria-hidden="true"></span></summary>
-    <p class="method"><span>Three of the last five wins came in an 11-day run, 30 Oct to 9 Nov, and five of the eleven were by 3 points or fewer. Facts are about the day's five places.</span></p>
-    <ol class="bwins"><li><div class="bw-h"><b>4 Dec</b><span>849</span><em>+3 on Danny</em></div><div class="bw-c">Kampala, Huancayo, Arusha, Pontianak, Flying Fish Cove</div><p>Pontianak sits almost exactly on the equator, with a monument to prove it. Flying Fish Cove on Christmas Island hosts the red crab migration, millions of crabs crossing roads to the sea. Huancayo is up in the Andes at about 3,260 m.</p></li><li><div class="bw-h"><b>9 Nov</b><span>934</span><em>+2 on Drew</em></div><div class="bw-c">Brussels, Moscow, Santa Fe (Argentina), Erfurt, Jiaxing</div><p>The Santa Fe was the Argentine one, not New Mexico. Jiaxing is where the first congress of the Chinese Communist Party finished its meeting on a boat on South Lake in 1921. Erfurt has a medieval bridge lined with houses.</p></li><li><div class="bw-h"><b>2 Nov</b><span>949</span><em>+2 on Brian</em></div><div class="bw-c">Mexico City, Rotterdam, Olympia, Lincoln, Chifeng</div><p>Lincoln Cathedral was the tallest building in the world for over 200 years, until its spire fell in 1548. Mexico City is built on the drained bed of a lake and is still sinking. Rotterdam is Europe's biggest port.</p></li><li><div class="bw-h"><b>30 Oct</b><span>941</span><em>+33 on Drew</em></div><div class="bw-c">Antananarivo, Miyazaki, Dayton, Hefei, Jinja</div><p>The comeback win after four months without one. Jinja is where the White Nile leaves Lake Victoria. Dayton is the Wright brothers' hometown. Antananarivo was also in his 28 March win.</p></li><li><div class="bw-h"><b>26 Jun</b><span>853</span><em>+27 on Zach</em></div><div class="bw-c">Glasgow, Berlin, Toronto, Accra, Port Vila</div><p>Port Vila is the capital of Vanuatu, the country where bungee jumping descends from a land-diving ritual. The CN Tower in Toronto was the world's tallest freestanding structure for 32 years.</p></li><li><div class="bw-h"><b>14 Jun</b><span>966</span><em>+2 on Gabe</em></div><div class="bw-c">Knoxville, Paris, Amsterdam, Frankfurt, Ryazan</div><p>The closest solo win: two points. Ryazan is Ivan Pavlov's hometown. Knoxville hosted the 1982 World's Fair and kept the Sunsphere.</p></li><li><div class="bw-h"><b>22 May</b><span>821</span><em>+66 on Luke</em></div><div class="bw-c">Chamberlain Basin, Yellowstone, Singapore, Xi'an, Ascension Island</div><p>A rough day for everyone else: second place scored 755. Ascension Island is a volcanic speck in the mid-Atlantic with no native population. Chamberlain Basin is deep inside the biggest wilderness in the lower 48.</p></li><li><div class="bw-h"><b>9 May</b><span>970</span><em>+15 on Zach</em></div><div class="bw-c">Mauna Loa, Porto, Wellington, St Peter Port, Novosibirsk</div><p>The Mauna Loa Observatory has measured atmospheric CO&#8322; since 1958. Wellington is the world's southernmost national capital. Novosibirsk is the biggest city in Siberia.</p></li><li><div class="bw-h"><b>1 May</b><span>878</span><em>+76 on Drew</em></div><div class="bw-c">Memphis, Hilo, Luxor, Peshawar, Port Hedland</div><p>The biggest margin of all eleven. Port Hedland ships more tonnage than almost any port on earth, nearly all iron ore. Peshawar sits at the foot of the Khyber Pass and is among the oldest cities in South Asia.</p></li><li><div class="bw-h"><b>29 Apr</b><span>959</span><em>tied with Brian</em></div><div class="bw-c">Phoenix, Stockholm, Oslo, Stuttgart, Kagoshima</div><p>The one shared win. Kagoshima lives under the Sakurajima volcano, which dusts the city with ash. Stuttgart is home to both Mercedes-Benz and Porsche.</p></li><li><div class="bw-h"><b>28 Mar</b><span>857</span><em>+16 on Gabe</em></div><div class="bw-c">San Francisco, Albuquerque, Three Mile Island, Antananarivo, Vladivostok</div><p>The first one. Three Mile Island was the 1979 partial meltdown. Vladivostok is the end of the Trans-Siberian railway, 9,289 km from Moscow.</p></li></ol>
   </details>
 
   <details class="sub" id="harris-sec" open>
@@ -1409,8 +1405,26 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 <details class="top">
   <summary class="tophead"><h2>More data</h2><span class="note">the geography, the timing, and the odd fact</span><span class="chev" aria-hidden="true"></span></summary>
+  <details class="sub" id="bad-sec">
+    <summary class="sechead"><h2>Harris's worst guesses</h2><span class="note" id="bad-note">sometimes thinks Suriname is in Southeast Asia</span><span class="chev" aria-hidden="true"></span></summary>
+    <p class="method"><span id="bad-lede"></span></p>
+    <ol class="bwins" id="badlist"></ol>
+    <h3 class="mapself" style="margin-top:20px">Everyone else's worst</h3>
+    <div class="scroller"><table style="min-width:0">
+      <thead><tr><th class="l">Player</th><th class="l">Worst tap</th><th>Score</th><th>Under 10</th><th>20 or less</th></tr></thead>
+      <tbody id="badrows"></tbody>
+    </table></div>
+    <p class="method" style="margin-top:10px"><span id="bad-rest"></span></p>
+  </details>
+
+  <details class="sub" id="brett" open>
+    <summary class="sechead"><h2>Brett wins</h2><span class="note">11 days, one of them shared &#183; newest first</span><span class="chev" aria-hidden="true"></span></summary>
+    <p class="method"><span>Three of the last five wins came in an 11-day run, 30 Oct to 9 Nov, and five of the eleven were by 3 points or fewer. Facts are about the day's five places.</span></p>
+    <ol class="bwins"><li><div class="bw-h"><b>4 Dec</b><span>849</span><em>+3 on Danny</em></div><div class="bw-c">Kampala, Huancayo, Arusha, Pontianak, Flying Fish Cove</div><p>Pontianak sits almost exactly on the equator, with a monument to prove it. Flying Fish Cove on Christmas Island hosts the red crab migration, millions of crabs crossing roads to the sea. Huancayo is up in the Andes at about 3,260 m.</p></li><li><div class="bw-h"><b>9 Nov</b><span>934</span><em>+2 on Drew</em></div><div class="bw-c">Brussels, Moscow, Santa Fe (Argentina), Erfurt, Jiaxing</div><p>The Santa Fe was the Argentine one, not New Mexico. Jiaxing is where the first congress of the Chinese Communist Party finished its meeting on a boat on South Lake in 1921. Erfurt has a medieval bridge lined with houses.</p></li><li><div class="bw-h"><b>2 Nov</b><span>949</span><em>+2 on Brian</em></div><div class="bw-c">Mexico City, Rotterdam, Olympia, Lincoln, Chifeng</div><p>Lincoln Cathedral was the tallest building in the world for over 200 years, until its spire fell in 1548. Mexico City is built on the drained bed of a lake and is still sinking. Rotterdam is Europe's biggest port.</p></li><li><div class="bw-h"><b>30 Oct</b><span>941</span><em>+33 on Drew</em></div><div class="bw-c">Antananarivo, Miyazaki, Dayton, Hefei, Jinja</div><p>The comeback win after four months without one. Jinja is where the White Nile leaves Lake Victoria. Dayton is the Wright brothers' hometown. Antananarivo was also in his 28 March win.</p></li><li><div class="bw-h"><b>26 Jun</b><span>853</span><em>+27 on Zach</em></div><div class="bw-c">Glasgow, Berlin, Toronto, Accra, Port Vila</div><p>Port Vila is the capital of Vanuatu, the country where bungee jumping descends from a land-diving ritual. The CN Tower in Toronto was the world's tallest freestanding structure for 32 years.</p></li><li><div class="bw-h"><b>14 Jun</b><span>966</span><em>+2 on Gabe</em></div><div class="bw-c">Knoxville, Paris, Amsterdam, Frankfurt, Ryazan</div><p>The closest solo win: two points. Ryazan is Ivan Pavlov's hometown. Knoxville hosted the 1982 World's Fair and kept the Sunsphere.</p></li><li><div class="bw-h"><b>22 May</b><span>821</span><em>+66 on Luke</em></div><div class="bw-c">Chamberlain Basin, Yellowstone, Singapore, Xi'an, Ascension Island</div><p>A rough day for everyone else: second place scored 755. Ascension Island is a volcanic speck in the mid-Atlantic with no native population. Chamberlain Basin is deep inside the biggest wilderness in the lower 48.</p></li><li><div class="bw-h"><b>9 May</b><span>970</span><em>+15 on Zach</em></div><div class="bw-c">Mauna Loa, Porto, Wellington, St Peter Port, Novosibirsk</div><p>The Mauna Loa Observatory has measured atmospheric CO&#8322; since 1958. Wellington is the world's southernmost national capital. Novosibirsk is the biggest city in Siberia.</p></li><li><div class="bw-h"><b>1 May</b><span>878</span><em>+76 on Drew</em></div><div class="bw-c">Memphis, Hilo, Luxor, Peshawar, Port Hedland</div><p>The biggest margin of all eleven. Port Hedland ships more tonnage than almost any port on earth, nearly all iron ore. Peshawar sits at the foot of the Khyber Pass and is among the oldest cities in South Asia.</p></li><li><div class="bw-h"><b>29 Apr</b><span>959</span><em>tied with Brian</em></div><div class="bw-c">Phoenix, Stockholm, Oslo, Stuttgart, Kagoshima</div><p>The one shared win. Kagoshima lives under the Sakurajima volcano, which dusts the city with ash. Stuttgart is home to both Mercedes-Benz and Porsche.</p></li><li><div class="bw-h"><b>28 Mar</b><span>857</span><em>+16 on Gabe</em></div><div class="bw-c">San Francisco, Albuquerque, Three Mile Island, Antananarivo, Vladivostok</div><p>The first one. Three Mile Island was the 1979 partial meltdown. Vladivostok is the end of the Trans-Siberian railway, 9,289 km from Moscow.</p></li></ol>
+  </details>
+
   <details class="sub">
-    <summary class="sechead"><h2>Every day, everyone</h2><span class="note">272 puzzles &#183; click a name to show or hide it</span><span class="chev" aria-hidden="true"></span></summary>
+    <summary class="sechead"><h2>Every day, everyone</h2><span class="note">274 puzzles &#183; click a name to show or hide it</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chartcard">
       <div class="chartctl">
         <div class="toggles" id="toggles"></div>
@@ -1442,7 +1456,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <p class="method"><span>MapTap sequences each day easy&nbsp;&rarr;&nbsp;hard, and it is not subtle: the global field drops <b>20 points</b> from round 1 to round 5. It also pays them differently. Fitting all 920 posted finals against their round accuracies solves exactly &#8212; the scoring is <span class="mono">1&times;R1 + 1&times;R2 + 2&times;R3 + 3&times;R4 + 3&times;R5</span>, out of 1000 &#8212; so <b>rounds 4 and 5 carry 60% of the day between them</b> and round 1 is worth a tenth of it. The hardest rounds are also the dearest, which is why the whole competition is decided in the last two.</span></p>
   </details>
   <details class="sub">
-    <summary class="sechead"><h2>Who is strong where</h2><span class="note">1324 rounds &#183; points vs own average</span><span class="chev" aria-hidden="true"></span></summary>
+    <summary class="sechead"><h2>Who is strong where</h2><span class="note">1332 rounds &#183; points vs own average</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="scroller">
       <table id="regtable">
         <thead>
@@ -1454,6 +1468,26 @@ svg.leaflet-image-layer.leaflet-interactive path {
     </div>
     <p class="method"><span>Each cell is that player's mean accuracy in the region <b>minus their own overall mean</b>, so it shows relative strength rather than who is simply better. Blank means fewer than 6 rounds. Everyone is above their own baseline in Europe and North America and below it everywhere south of the Sahara &#8212; but the size of the drop is where the group separates.</span></p>
   </details>
+  <details class="sub" id="hail-sec">
+    <summary class="sechead"><h2>Hail Marys</h2><span class="note" id="hail-note">lucky taps</span><span class="chev" aria-hidden="true"></span></summary>
+    <p class="method"><span>A hail Mary is a tap of <b>85 or better</b> on a place where everyone else's <b>median was 55 or lower</b> &#8212; the desert, the ocean, the island nobody can find. Nothing here says it was luck, only that the rest of the group mostly missed it.</span></p>
+    <div class="scroller"><table style="min-width:0">
+      <thead><tr><th class="l">Player</th><th>Hail Marys</th><th>Of rounds</th><th>Rate</th></tr></thead>
+      <tbody id="hailrows"></tbody>
+    </table></div>
+    <ol class="bwins" id="haillist" style="margin-top:14px"></ol>
+  </details>
+
+  <details class="sub" id="luke-sec">
+    <summary class="sechead"><h2>Luke's worst losses</h2><span class="note" id="luke-note">biggest gaps to the winner</span><span class="chev" aria-hidden="true"></span></summary>
+    <p class="method"><span id="luke-lede"></span></p>
+    <div class="scroller"><table style="min-width:0">
+      <thead><tr><th class="l">Player</th><th>Finished last</th><th>Of days</th><th>Rate</th></tr></thead>
+      <tbody id="lastrows"></tbody>
+    </table></div>
+    <ol class="bwins" id="lukelist" style="margin-top:14px"></ol>
+  </details>
+
   <details class="sub">
     <summary class="sechead"><h2>Two ways to be good</h2><span class="note">opening rounds vs closing rounds</span><span class="chev" aria-hidden="true"></span></summary>
     <p class="lede" style="font-size:17px">Every day is graded easy to hard, so there are two separate skills here &#8212; and the top two players have opposite ones. <b>Brian is the best in the group on rounds 1 and 2</b> and loses 10.9 points by rounds 4 and 5. <b>Gabe is only fourth on the openers</b> but the best in the group on the closers, and he sheds the least on the way down. That is the entire difference between winning the most days and having the best season average.</p>
@@ -1471,7 +1505,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <p class="method"><span><b>Gabe</b> takes 10 of the 24, including Russia &#8212; the single worst country in the game for this group, where even his leading 81.2 is 17 points below his own average. <b>Brian</b> takes 8, among them the United States at 98.2 over 188 rounds, which is most of his win margin, and the United Kingdom on the same 98.2. <b>Luke</b> called it in May: he does hold China, the second-hardest country on the board, and Australia.</span></p>
   </details>
   <details class="sub">
-    <summary class="sechead"><h2>The territory map</h2><span class="note">31 regions &#183; 1324 rounds placed</span><span class="chev" aria-hidden="true"></span></summary>
+    <summary class="sechead"><h2>The territory map</h2><span class="note">31 regions &#183; 1332 rounds placed</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="maplegend" id="maplegend"></div>
     <div class="mapctl">
       <div class="seg zpresets" id="zpresets">
@@ -1543,75 +1577,81 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <script>
 /* ---- GENERATED:BEGIN ---- rebuilt by scripts/build.py; do not hand-edit ---- */
 const ALL=[
- {p:"Brian",w:96,wa:46,ga:133,tie:4,gp:270,h:462,pod:205,g950:102,s800:22,best:998,worst:587,avg:914.5},
- {p:"Gabe",w:76,wa:31,ga:133,tie:4,gp:271,h:200,pod:199,g950:96,s800:12,best:994,worst:691,avg:920.3},
+ {p:"Brian",w:96,wa:46,ga:133,tie:4,gp:272,h:465,pod:206,g950:102,s800:22,best:998,worst:587,avg:914.5},
+ {p:"Gabe",w:76,wa:31,ga:133,tie:4,gp:273,h:201,pod:201,g950:97,s800:12,best:994,worst:691,avg:920.4},
  {p:"Drew",w:35,wa:22,ga:133,tie:2,gp:170,h:153,pod:105,g950:54,s800:11,best:994,worst:700,avg:907.7},
- {p:"Zach",w:28,wa:18,ga:133,tie:2,gp:252,h:251,pod:121,g950:56,s800:31,best:993,worst:603,avg:890.7},
- {p:"Danny",w:23,wa:6,ga:34,tie:0,gp:116,h:106,pod:63,g950:29,s800:5,best:987,worst:696,avg:915.6},
- {p:"Brett",w:11,wa:9,ga:133,tie:1,gp:247,h:107,pod:89,g950:31,s800:20,best:982,worst:674,avg:890.7},
- {p:"Luke",w:10,wa:7,ga:87,tie:0,gp:150,h:149,pod:43,g950:21,s800:22,best:996,worst:574,avg:877.3}
+ {p:"Zach",w:30,wa:18,ga:133,tie:2,gp:254,h:256,pod:123,g950:57,s800:31,best:993,worst:603,avg:891.2},
+ {p:"Danny",w:23,wa:6,ga:34,tie:0,gp:117,h:107,pod:64,g950:30,s800:5,best:987,worst:696,avg:916.0},
+ {p:"Brett",w:11,wa:9,ga:133,tie:1,gp:248,h:108,pod:89,g950:31,s800:20,best:982,worst:674,avg:890.6},
+ {p:"Luke",w:10,wa:7,ga:87,tie:0,gp:151,h:150,pod:43,g950:22,s800:22,best:996,worst:574,avg:877.8}
 ];
 const ERA=[
- {p:"Brian",l14:914.4,l14n:14},
- {p:"Gabe",l14:928.8,l14n:14},
+ {p:"Brian",l14:912.4,l14n:14},
+ {p:"Gabe",l14:934.3,l14n:14},
  {p:"Drew",l14:960.3,l14n:3},
- {p:"Zach",l14:892.0,l14n:10},
- {p:"Brett",l14:893.0,l14n:9},
- {p:"Luke",l14:914.5,l14n:2},
- {p:"Danny",l14:913.2,l14n:9}
+ {p:"Zach",l14:902.1,l14n:12},
+ {p:"Brett",l14:886.4,l14n:8},
+ {p:"Luke",l14:927.3,l14n:3},
+ {p:"Danny",l14:927.8,l14n:9}
 ];
-const H2H={"Brian":{"Gabe":[141,127],"Drew":[91,76],"Zach":[181,68],"Brett":[183,61],"Luke":[115,35],"Danny":[68,46]},"Gabe":{"Brian":[127,141],"Drew":[89,78],"Zach":[161,85],"Brett":[181,65],"Luke":[114,34],"Danny":[71,43]},"Drew":{"Brian":[76,91],"Gabe":[78,89],"Zach":[99,58],"Brett":[104,57],"Luke":[68,26],"Danny":[35,17]},"Zach":{"Brian":[68,181],"Gabe":[85,161],"Drew":[58,99],"Brett":[128,102],"Luke":[83,54],"Danny":[41,63]},"Brett":{"Brian":[61,183],"Gabe":[65,181],"Drew":[57,104],"Zach":[102,128],"Luke":[76,65],"Danny":[38,62]},"Luke":{"Brian":[35,115],"Gabe":[34,114],"Drew":[26,68],"Zach":[54,83],"Brett":[65,76],"Danny":[26,48]},"Danny":{"Brian":[46,68],"Gabe":[43,71],"Drew":[17,35],"Zach":[63,41],"Brett":[62,38],"Luke":[48,26]}};
+const H2H={"Brian":{"Gabe":[141,128],"Drew":[91,76],"Zach":[181,70],"Brett":[184,61],"Luke":[115,36],"Danny":[68,47]},"Gabe":{"Brian":[128,141],"Drew":[89,78],"Zach":[161,87],"Brett":[182,65],"Luke":[115,34],"Danny":[71,44]},"Drew":{"Brian":[76,91],"Gabe":[78,89],"Zach":[99,58],"Brett":[104,57],"Luke":[68,26],"Danny":[35,17]},"Zach":{"Brian":[70,181],"Gabe":[87,161],"Drew":[58,99],"Brett":[129,102],"Luke":[84,54],"Danny":[42,63]},"Brett":{"Brian":[61,184],"Gabe":[65,182],"Drew":[57,104],"Zach":[102,129],"Luke":[76,65],"Danny":[38,62]},"Luke":{"Brian":[36,115],"Gabe":[34,115],"Drew":[26,68],"Zach":[54,84],"Brett":[65,76],"Danny":[26,49]},"Danny":{"Brian":[47,68],"Gabe":[44,71],"Drew":[17,35],"Zach":[63,42],"Brett":[62,38],"Luke":[49,26]}};
 const ORDER=["Brian","Gabe","Drew","Zach","Brett","Luke","Danny"];
-// Daily finals, 23 Mar 2026 to 19 Dec 2026. 272 days, 3 digits each, 000 = did not play.
+// Daily finals, 23 Mar 2026 to 21 Dec 2026. 274 days, 3 digits each, 000 = did not play.
 const RAW={
-Brian:"000969938940974779587954867993919954862824966953992869986934921876911887890945950943908875861958874742872668960959979799970876911788953839865939946613993985928964975981982919893952660958955955907871984807953913890984972964933947967984931962933965957889976940935929920818882932897945931688996937955929877892947871973685819985866979858694924888987962930931952695655991930983865959988935930996884745888941998931913920986949888880964919876937956903926889962830927939940954891924954982924959856872980699856991879924958884924922909954978904990898949882957946885935919943960935945879962984976896957922942975944943920854956964979930967916921996946957997924942652971979988650915959947787971882943951988898920720913976952911962000991916958949845717981991944967906913882985980919699961929934922950993882872953652919982888978948",
-Gabe:"000967889872837841816972769973867955870856928932951827968948877904893885885942877927907949890896846754917950793918982792833968951958975929888913946814967963886975959983966903956909691955969931918763982805963978966963963922929955781985927960969959952964980940972880965928902963943934782820843903926881910946941864909852924891858918926790790912983975886891947951932931901934870994869902967941815987840908928804935887906947934948939908925990968891852987961948961926923980928935951910902923921864983907922964931951923890956934966962961976988901919890987891886874943955903934950898862957981790914952849966916915944946963982882904927935961889952887979958922890970903968886961955934811966905910961982914974985893885943943964975960947927981873955953878888958949931967969983925797983871937907938982931927956894945936887930962",
-Drew:"855883913785913795700906751958870886807770906000000925000000940882936837941914929930844000809917815951000804779914979802000875947886943000906910000000980985000000977971962910869816744000943937922000000761913974886960817915919884919971928975960886891957984718000816936803953894968919824808000903875932873887733000000985860000827000000916837857988000889968000829844994942957839968000906909911865960799000983922958000971964923948810900980000977000000000000958964903000969000912976000934931000931000834000000000935000918952000000000000986000886000000963000951907000860953881000921926000987000000962000968000000945979000000926000000000920000935000000000957811978000000908000000907895000000937000000932000000987000975000000000957943000953940000000000000000000000000989990000839000000000000000972000000000000000000000954955",
-Zach:"000936874919920765785974673982876889879943920874965909950875895865858933801946923963793874893949867739704872703937975752818833938810960824791955866695980921875974944977970892863920686970962924927910993706917966861965954913901778852984958974890884926952964940918881966892654926000909000826938845916816710000899952947955000939885939834711624000956928000891907703954978977967764928897869926948900942846845980736000856917883875873936950835902979825905728953900935898931980747901957765911913832862955865758000805932960804814860000968931977991871890907889918908859000956915895000863909975974887923962874915796830718910963928874903000903870943922928975853852603980925968880920897930000949925900922970917928765893888000914948944964932905706844950978931894991886895870972000899668933000000883947942000000796873885900850912932",
-Brett:"000914883878894857773913778937812934781765925000957883948748000848883809806935900916826773872902791758743916796959947878000901911809970855889970914674951945926948919956976899917906821946941916858860968785843947898954809920918923907932926927968900915966951916954864915881861858886857870853878915845791830000924874909693802925868899894871783905982000848834919761836958919949851933878915853922818876868819915797931898969952927867832937832976938799855844951901958890906971906914938848866849903890923870890916731925943856914869000948952847960884873839934934851894869902933874897925916917000828954910861857908938860943955904906888932896939914000929926950897851957874943941000913949758893868905000000934917939000886951894934958966912000000817859000000908000914864849937960000849000880919864000939913864000923927000808000000",
-Luke:"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000755951796951768869972749874950816960945917915943885988930903958887933938929879958000928881802971893000000630903902907878795853706910896846803948699916801000000865000879888000981646903996896849000919961837881925927880863000000804974870918824800854788842967927974799812752833895885786869931947910978869913978836777923863868717743930955890798000818000000887000000940000850000898865000919901877775931848982000574923908929947881798000691915000924869000000000000000898931920000822000838000000000000890890952903000000000000847000000000000918910000000000000000841000913000871953934911888000929000668000000000000000901000000928000000000000000000",
-Danny:"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000696745829943963882792830893935960949927914955926954947939896785927835976972912956898952924943917939941897967857882000941000927832901929949884909845925909963899908975927963924936922962987972904932883897973943976866000929945878987886942000931976841929000895000946000931938937912898894974965954959914966758840922929932847958933000954970939880846934000839000000954000852909943901000960930931",
-Best:"855969938940974857816974867993919955879943966953992925986948940904936933941946950963908949893958874951917950960959982878970968951958975929906970946814993985928975977983982919956952821970969955927910993807963978966984972964933955967988958975969965957966984940972929966928953971968945931853996937955932910946947952973985924985885979926916924912988975930968981951954996977983870994988935967996927987888941998931974920986964934948964950980990979963926987962958964960949980947955978982947978921931983907976991931956960952956943966968978986991901949907987946951935943956960935950931962984987899957975942975944943945979987982979932967935973996976957997958957890987979988941961976949929971925943961988934974985987976975974965975991947966981940955981991944991949931967989990925849983929937922950993931927956943945982960978962"
+Brian:"000969938940974779587954867993919954862824966953992869986934921876911887890945950943908875861958874742872668960959979799970876911788953839865939946613993985928964975981982919893952660958955955907871984807953913890984972964933947967984931962933965957889976940935929920818882932897945931688996937955929877892947871973685819985866979858694924888987962930931952695655991930983865959988935930996884745888941998931913920986949888880964919876937956903926889962830927939940954891924954982924959856872980699856991879924958884924922909954978904990898949882957946885935919943960935945879962984976896957922942975944943920854956964979930967916921996946957997924942652971979988650915959947787971882943951988898920720913976952911962000991916958949845717981991944967906913882985980919699961929934922950993882872953652919982888978948923911",
+Gabe:"000967889872837841816972769973867955870856928932951827968948877904893885885942877927907949890896846754917950793918982792833968951958975929888913946814967963886975959983966903956909691955969931918763982805963978966963963922929955781985927960969959952964980940972880965928902963943934782820843903926881910946941864909852924891858918926790790912983975886891947951932931901934870994869902967941815987840908928804935887906947934948939908925990968891852987961948961926923980928935951910902923921864983907922964931951923890956934966962961976988901919890987891886874943955903934950898862957981790914952849966916915944946963982882904927935961889952887979958922890970903968886961955934811966905910961982914974985893885943943964975960947927981873955953878888958949931967969983925797983871937907938982931927956894945936887930962923962",
+Drew:"855883913785913795700906751958870886807770906000000925000000940882936837941914929930844000809917815951000804779914979802000875947886943000906910000000980985000000977971962910869816744000943937922000000761913974886960817915919884919971928975960886891957984718000816936803953894968919824808000903875932873887733000000985860000827000000916837857988000889968000829844994942957839968000906909911865960799000983922958000971964923948810900980000977000000000000958964903000969000912976000934931000931000834000000000935000918952000000000000986000886000000963000951907000860953881000921926000987000000962000968000000945979000000926000000000920000935000000000957811978000000908000000907895000000937000000932000000987000975000000000957943000953940000000000000000000000000989990000839000000000000000972000000000000000000000954955000000",
+Zach:"000936874919920765785974673982876889879943920874965909950875895865858933801946923963793874893949867739704872703937975752818833938810960824791955866695980921875974944977970892863920686970962924927910993706917966861965954913901778852984958974890884926952964940918881966892654926000909000826938845916816710000899952947955000939885939834711624000956928000891907703954978977967764928897869926948900942846845980736000856917883875873936950835902979825905728953900935898931980747901957765911913832862955865758000805932960804814860000968931977991871890907889918908859000956915895000863909975974887923962874915796830718910963928874903000903870943922928975853852603980925968880920897930000949925900922970917928765893888000914948944964932905706844950978931894991886895870972000899668933000000883947942000000796873885900850912932929976",
+Brett:"000914883878894857773913778937812934781765925000957883948748000848883809806935900916826773872902791758743916796959947878000901911809970855889970914674951945926948919956976899917906821946941916858860968785843947898954809920918923907932926927968900915966951916954864915881861858886857870853878915845791830000924874909693802925868899894871783905982000848834919761836958919949851933878915853922818876868819915797931898969952927867832937832976938799855844951901958890906971906914938848866849903890923870890916731925943856914869000948952847960884873839934934851894869902933874897925916917000828954910861857908938860943955904906888932896939914000929926950897851957874943941000913949758893868905000000934917939000886951894934958966912000000817859000000908000914864849937960000849000880919864000939913864000923927000808000000853000",
+Luke:"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000755951796951768869972749874950816960945917915943885988930903958887933938929879958000928881802971893000000630903902907878795853706910896846803948699916801000000865000879888000981646903996896849000919961837881925927880863000000804974870918824800854788842967927974799812752833895885786869931947910978869913978836777923863868717743930955890798000818000000887000000940000850000898865000919901877775931848982000574923908929947881798000691915000924869000000000000000898931920000822000838000000000000890890952903000000000000847000000000000918910000000000000000841000913000871953934911888000929000668000000000000000901000000928000000000000000000000953",
+Danny:"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000696745829943963882792830893935960949927914955926954947939896785927835976972912956898952924943917939941897967857882000941000927832901929949884909845925909963899908975927963924936922962987972904932883897973943976866000929945878987886942000931976841929000895000946000931938937912898894974965954959914966758840922929932847958933000954970939880846934000839000000954000852909943901000960930931000970",
+Best:"855969938940974857816974867993919955879943966953992925986948940904936933941946950963908949893958874951917950960959982878970968951958975929906970946814993985928975977983982919956952821970969955927910993807963978966984972964933955967988958975969965957966984940972929966928953971968945931853996937955932910946947952973985924985885979926916924912988975930968981951954996977983870994988935967996927987888941998931974920986964934948964950980990979963926987962958964960949980947955978982947978921931983907976991931956960952956943966968978986991901949907987946951935943956960935950931962984987899957975942975944943945979987982979932967935973996976957997958957890987979988941961976949929971925943961988934974985987976975974965975991947966981940955981991944991949931967989990925849983929937922950993931927956943945982960978962929976"
 };
-const NDAYS=272, DAY0=new Date(2026,2,23);
+const NDAYS=274, DAY0=new Date(2026,2,23);
 const STREAK={"Brian":4,"Gabe":5,"Drew":2,"Zach":3,"Brett":1,"Luke":1,"Danny":2};
-const TIMING=[["Midnight&#8211;4am",43,2.8,30.2],["4&#8211;7am",318,-4.1,22.0],["7&#8211;9am",614,-0.4,19.2],["9&#8211;11am",234,3.3,15.4],["11am&#8211;2pm",118,2.4,16.9],["2&#8211;6pm",62,-3.9,16.1],["6pm&#8211;midnight",57,4.8,12.3]];
-const CLOCK=[["Gabe","PT","06:24",97,918.9,921.6],["Brian","ET","07:51",81,914.8,913.7],["Luke","PT","08:17",55,875.4,874.7],["Brett","ET","08:32",61,890.0,891.4],["Zach","CT","08:41",63,891.1,890.4],["Drew","ET","08:44",55,904.3,911.1],["Danny","ET","11:25",21,917.9,913.2]];
-const ROUNDPOS={global:[93.0,90.7,86.9,82.9,75.4], ours:[97.2,95.8,93.5,90.3,84.1]};
+const TIMING=[["Midnight&#8211;4am",44,3.5,29.5],["4&#8211;7am",320,-4.1,21.9],["7&#8211;9am",619,-0.3,19.4],["9&#8211;11am",235,3.3,15.3],["11am&#8211;2pm",118,2.2,16.9],["2&#8211;6pm",62,-4.2,16.1],["6pm&#8211;midnight",57,4.5,12.3]];
+const HAIL=[["Brian","Papeete, Tahiti","13 Jul",100,50.0,4],["Brian","Tahiti","28 Apr",100,54.0,4],["Gabe","Grytviken, South Georgia, United Kingdom Overseas Territory","20 Jul",99,6,5],["Drew","McMurdo Station, Ross Island, Antarctica","25 Apr",99,45.5,4],["Gabe","Honiara, Guadalcanal, Solomon Islands","7 Jul",99,54.0,4],["Gabe","Grytviken, South Georgia, South Sandwich Islands","21 Nov",99,55.0,4],["Drew","Grytviken, South Georgia, South Sandwich Islands","21 Nov",98,55.0,4],["Drew","South Tarawa, Kiribati","12 Jul",87,30.5,4],["Danny","Palikir, Pohnpei, Federated States of Micronesia","3 Nov",86,42,5]];
+const HAILN={"Brian":1170,"Gabe":1170,"Drew":830,"Zach":1120,"Brett":1125,"Luke":735,"Danny":520};
+const BAD=[["Brian","Ascension Island, British Overseas Territory","22 May",5,0,27,-7.93,-14.37],["Brian","Yaren, Nauru","26 Oct",5,0,60.0,-0.55,166.92],["Brian","Hefei, Anhui, China","30 Oct",4,0,89.5,31.82,117.23],["Brian","Lom\u00e9, Togo","27 Apr",5,1,89.0,6.13,1.22],["Brian","Paramaribo, Suriname","14 Dec",4,3,92.5,5.85,-55.2],["Brian","South Tarawa, Kiribati","12 Jul",5,4,57.5,1.33,173.02],["Luke","Port Vila, Vanuatu","26 Jun",5,4,63,-17.73,168.32],["Brian","Curepipe, Mauritius","11 May",4,5,20,-20.31,57.52],["Brian","Port Vila, Vanuatu","26 Jun",5,6,63,-17.73,168.32],["Brian","Grytviken, South Georgia, United Kingdom Overseas Territory","20 Jul",5,6,32,-54.28,-36.51],["Brian","Fort-de-France, Martinique, French Overseas Territory","4 Sep",3,6,99.0,14.6,-61.07],["Luke","Grytviken, South Georgia, United Kingdom Overseas Territory","20 Jul",5,6,32,-54.28,-36.51],["Zach","Grytviken, South Georgia, United Kingdom Overseas Territory","20 Jul",5,6,32,-54.28,-36.51],["Zach","Grytviken, South Georgia, South Sandwich Islands","21 Nov",5,6,91.5,-54.28,-36.51],["Luke","Sucre, Bolivia","9 Jul",3,9,90,-19.03,-65.26],["Zach","Yaren, Nauru","26 Oct",5,10,60.0,-0.55,166.92],["Gabe","Ascension Island, British Overseas Territory","22 May",5,12,27,-7.93,-14.37],["Zach","South Tarawa, Kiribati","12 Jul",5,12,57.5,1.33,173.02],["Brett","Curepipe, Mauritius","11 May",4,13,20,-20.31,57.52],["Brian","Sparta, Greece","6 Jul",3,14,95,37.07,22.43],["Brian","Lilongwe, Malawi","23 Nov",5,14,92.5,-13.98,33.78],["Drew","Harare, Zimbabwe","16 Jun",5,15,86,-17.83,31.05],["Zach","Papeete, Tahiti","13 Jul",5,15,60.5,-17.54,-149.57],["Brian","The Terracotta Army","29 Mar",4,17,81.0,34.38,109.27],["Luke","Ciudad de la Paz, Equatorial Guinea","12 Oct",5,17,94.5,1.62,10.82],["Zach","Santo Ant\u00f3nio, Pr\u00edncipe, S\u00e3o Tom\u00e9 and Pr\u00edncipe","29 May",5,17,40,1.64,7.42],["Brett","Moroni, Comoros","6 Jul",5,18,69,-11.7,43.26],["Gabe","Sandwich, England","27 Mar",1,18,96.0,51.27,1.34],["Zach","Ascension Island, British Overseas Territory","22 May",5,19,27,-7.93,-14.37],["Zach","Curepipe, Mauritius","11 May",4,20,13,-20.31,57.52]];
+const BADN={"Brian":[10,13,1310],"Gabe":[0,2,1315],"Drew":[0,1,830],"Zach":[2,8,1225],"Brett":[0,2,1200],"Luke":[3,4,735],"Danny":[0,0,550]};
+const LASTP={"Brian":[21,235],"Gabe":[17,235],"Drew":[21,166],"Zach":[56,225],"Brett":[59,225],"Luke":[46,148],"Danny":[20,105]};
+const LUKE=[["4 Oct",574,"Danny",899,325,6,"Nuku'alofa, Tongatapu, Tonga",29],["20 Jul",646,"Gabe",951,305,6,"Grytviken, South Georgia, United Kingdom Overseas Territory",6],["12 Oct",691,"Drew",979,288,7,"Ciudad de la Paz, Equatorial Guinea",17],["6 Sep",717,"Brian",991,274,5,"Mbabane, Eswatini",32],["3 Jul",706,"Brian",947,241,6,"Banjul, The Gambia",35],["19 Aug",752,"Gabe",987,235,6,"Vladivostok, Primorsky Krai, Russia",47],["26 Jun",630,"Brett",853,223,6,"Port Vila, Vanuatu",4],["7 Sep",743,"Gabe",931,188,6,"Vladivostok, Primorsky Krai, Russia",55]];
+const CLOCK=[["Gabe","PT","06:24",97,919.2,921.7],["Brian","ET","07:52",81,915.2,913.4],["Luke","PT","08:12",55,877.6,873.8],["Brett","ET","08:32",61,890.6,890.6],["Zach","CT","08:41",64,891.4,891.1],["Drew","ET","08:44",55,904.3,911.1],["Danny","ET","11:14",21,918.0,914.1]];
+const ROUNDPOS={global:[93.0,90.7,87.0,82.9,75.5], ours:[97.2,95.8,93.4,90.4,84.1]};
 const HARD=[
  {p:"Brian",v:60.1,n:40,e:97.9,h:88.1,r5:84.7},
  {p:"Gabe",v:72.2,n:40,e:96.9,h:89.6,r5:87.0},
  {p:"Drew",v:74.1,n:30,e:96.8,h:87.6,r5:84.2},
- {p:"Zach",v:54.5,n:37,e:96.4,h:85.3,r5:80.9},
- {p:"Brett",v:67.7,n:38,e:95.4,h:86.1,r5:83.4},
- {p:"Luke",v:61.8,n:20,e:95.1,h:84.2,r5:81.3},
- {p:"Danny",v:79.4,n:16,e:95.7,h:89.4,r5:87.3}
+ {p:"Zach",v:54.5,n:37,e:96.4,h:85.4,r5:81.0},
+ {p:"Brett",v:67.7,n:38,e:95.5,h:86.1,r5:83.4},
+ {p:"Luke",v:61.8,n:20,e:95.1,h:84.2,r5:81.4},
+ {p:"Danny",v:79.4,n:16,e:95.7,h:89.5,r5:87.3}
 ];
 const REG=[
- ["North America",279,96.4,[4.2,2.6,4.0,4.8,4.6,5.6,1.5]],
- ["Central America & Caribbean",56,95.6,[2.6,3.0,1.6,4.1,3.5,5.0,1.8]],
- ["South America",98,89.0,[-4.3,-1.9,-4.4,-3.7,-3.8,-5.2,0.3]],
- ["Western & Southern Europe",263,96.2,[3.3,3.8,4.6,4.0,4.1,3.7,2.7]],
- ["Eastern Europe & Russia",106,89.8,[-2.5,-1.4,-2.6,-2.2,-4.2,-3.6,-1.8]],
- ["Middle East & North Africa",88,94.2,[2.1,0.1,0.9,3.3,1.9,2.4,1.7]],
- ["Sub-Saharan Africa",126,85.5,[-7.4,-3.8,-6.7,-8.0,-5.9,-13.8,-3.8]],
- ["Central Asia",10,83.7,[-8.3,-13.4,-14.4,-6.4,-10.5,-2.7,-3.7]],
- ["South Asia",68,89.8,[-1.2,-1.7,-3.6,-4.5,-3.8,-1.8,-1.4]],
- ["East Asia",119,91.4,[-1.5,-1.8,-1.6,-1.2,-0.3,1.4,-1.4]],
- ["Southeast Asia",53,90.9,[-0.9,-1.3,-2.7,-2.9,-3.5,3.7,-1.7]],
- ["Oceania",58,84.4,[-6.0,-9.3,-8.4,-10.4,-9.8,-7.0,-2.4]]
+ ["North America",280,96.4,[4.1,2.6,4.0,4.8,4.6,5.6,1.5]],
+ ["Central America & Caribbean",56,95.6,[2.6,3.0,1.6,4.0,3.5,5.0,1.8]],
+ ["South America",98,89.0,[-4.3,-1.9,-4.5,-3.7,-3.8,-5.2,0.2]],
+ ["Western & Southern Europe",264,96.2,[3.3,3.8,4.5,4.0,4.1,3.7,2.7]],
+ ["Eastern Europe & Russia",107,89.8,[-2.5,-1.4,-2.6,-2.1,-4.2,-3.6,-1.8]],
+ ["Middle East & North Africa",89,94.2,[2.1,0.2,1.0,3.4,1.9,2.4,1.7]],
+ ["Sub-Saharan Africa",127,85.5,[-7.3,-3.8,-6.7,-8.1,-5.9,-13.8,-3.9]],
+ ["Central Asia",10,83.7,[-8.3,-13.4,-14.5,-6.4,-10.5,-2.7,-3.7]],
+ ["South Asia",70,89.8,[-1.2,-1.6,-3.3,-4.4,-3.8,-1.8,-1.5]],
+ ["East Asia",119,91.4,[-1.5,-1.9,-1.6,-1.3,-0.3,1.4,-1.4]],
+ ["Southeast Asia",53,90.9,[-0.9,-1.3,-2.8,-2.9,-3.5,3.7,-1.8]],
+ ["Oceania",59,84.6,[-5.8,-9.3,-8.2,-10.1,-9.8,-7.0,-2.1]]
 ];
 const OWN=[
- ["United States",247,"Brian",98.3,"Gabe",96.7],
+ ["United States",248,"Brian",98.3,"Zach",96.8],
  ["China",51,"Gabe",88.7,"Brett",86.8],
  ["United Kingdom",49,"Brian",98.4,"Drew",97.9],
  ["Japan",44,"Brian",96.0,"Luke",94.4],
- ["France",36,"Gabe",97.2,"Brett",95.3],
- ["India",35,"Gabe",91.6,"Brian",90.5],
+ ["France",37,"Gabe",97.2,"Drew",95.4],
+ ["India",36,"Gabe",91.6,"Brian",90.4],
  ["Italy",33,"Gabe",98.4,"Drew",97.3],
  ["Germany",32,"Gabe",97.0,"Brian",95.8],
  ["Canada",32,"Drew",96.2,"Brian",95.1],
- ["Australia",31,"Brian",92.5,"Zach",87.9],
+ ["Australia",32,"Brian",92.7,"Zach",88.3],
  ["Russia",28,"Brian",82.9,"Gabe",82.6],
  ["Brazil",20,"Gabe",93.8,"Brian",89.5],
  ["Egypt",17,"Brian",96.2,"Drew",95.6],
@@ -1619,10 +1659,10 @@ const OWN=[
  ["Indonesia",17,"Brian",92.9,"Gabe",89.6],
  ["Spain",16,"Gabe",98.6,"Danny",97.0],
  ["Chile",14,"Luke",87.7,"Gabe",87.3],
+ ["Poland",14,"Brian",96.4,"Zach",95.2],
  ["Turkey",14,"Brian",96.1,"Zach",96.0],
  ["Ukraine",13,"Brian",95.5,"Zach",94.3],
  ["Netherlands",13,"Drew",99.6,"Brian",99.3],
- ["Poland",13,"Brian",96.5,"Zach",95.5],
  ["New Zealand",13,"Drew",97.0,"Zach",95.9],
  ["Switzerland",12,"Gabe",98.8,"Brian",98.8],
  ["Nigeria",12,"Brian",92.8,"Danny",91.8],
@@ -1645,36 +1685,36 @@ const OWN=[
  ["Sweden",8,"Drew",98.8,"Gabe",97.9]
 ];
 const TERR=[
- ["United States & Canada",279,96.4,"Brian",97.9,"Drew",96.7,44,-100,0],
+ ["United States & Canada",280,96.4,"Brian",97.9,"Drew",96.7,44,-100,0],
  ["Mexico & Central America",36,94.6,"Gabe",96.4,"Brian",96.1,21,-103,0],
  ["Caribbean",20,97.0,"Luke",98.1,"Brett",97.5,18.5,-70,1],
  ["Andes & Northern S. America",58,88.9,"Gabe",90.9,"Brian",88.6,-8,-74,0],
  ["Brazil & Southern Cone",40,89.3,"Gabe",93.1,"Brian",90.7,-20,-50,0],
  ["British Isles",56,97.4,"Brian",98.5,"Drew",97.8,54.5,-3,1],
  ["Nordics",37,95.5,"Drew",98.2,"Brian",97.1,61.5,16,1],
- ["France & Low Countries",60,96.3,"Gabe",97.8,"Drew",96.9,47.5,2,1],
+ ["France & Low Countries",61,96.3,"Gabe",97.7,"Drew",96.9,47.5,2,1],
  ["Germany & the Alps",51,95.7,"Gabe",97.6,"Brian",96.7,50,11.5,1],
  ["Iberia",24,96.0,"Gabe",98.7,"Brian",96.8,40,-4,1],
  ["Italy",35,95.7,"Gabe",98.4,"Drew",97.4,42.8,12.8,1],
- ["Central Europe",27,94.6,"Brian",96.8,"Gabe",96.1,50.8,19.5,1],
+ ["Central Europe",28,94.5,"Brian",96.7,"Gabe",96.0,50.8,19.5,1],
  ["The Balkans & Greece",25,94.5,"Drew",97.7,"Gabe",97.0,42.6,22.5,1],
  ["Baltics & Belarus",7,91.6,"Brian",96.0,"Gabe",95.4,55.8,26,1],
  ["Ukraine & Moldova",14,91.2,"Brian",95.5,"Zach",94.4,48.8,31.5,1],
  ["Caucasus",5,85.6,"Gabe",96.0,"Zach",91.8,0,0,0],
  ["Russia",28,80.3,"Brian",82.9,"Gabe",82.6,62,95,0],
  ["Turkey & the Levant",26,96.5,"Zach",97.4,"Brian",97.2,38,35,1],
- ["Gulf, Iraq & Iran",27,92.4,"Brian",94.8,"Zach",93.6,27,50,0],
+ ["Gulf, Iraq & Iran",28,92.7,"Brian",95.0,"Zach",93.9,27,50,0],
  ["North Africa",35,93.8,"Brian",95.7,"Drew",94.4,26,15,0],
- ["West Africa",35,86.9,"Gabe",91.7,"Brian",89.9,12,-4,0],
+ ["West Africa",36,87.0,"Gabe",91.7,"Brian",90.0,12,-4,0],
  ["Central Africa",17,80.3,"Gabe",86.1,"Brian",79.0,-1,18,0],
  ["East Africa & the Horn",36,86.0,"Drew",90.0,"Gabe",89.7,3,40,0],
  ["Southern Africa",38,86.0,"Gabe",90.0,"Brian",86.2,-23,26,0],
  ["Central Asia",10,83.7,"Danny",89.4,"Luke",87.6,44.5,63,0],
- ["South Asia",68,89.8,"Brian",92.6,"Gabe",92.0,21,78,0],
+ ["South Asia",70,89.8,"Brian",92.6,"Gabe",92.1,21,78,0],
  ["China & Mongolia",55,86.9,"Gabe",88.8,"Brett",87.3,41,95,0],
  ["Japan, Korea & Taiwan",64,95.0,"Brian",96.9,"Gabe",94.5,37,141,0],
  ["Southeast Asia",53,90.9,"Brian",92.8,"Gabe",92.4,1,110,0],
- ["Australia & New Zealand",44,90.2,"Brian",93.5,"Zach",90.3,-26,134,0],
+ ["Australia & New Zealand",45,90.3,"Brian",93.6,"Zach",90.5,-26,134,0],
  ["Pacific Islands",14,65.9,"Brett",70.3,"Brian",69.6,-16,178,0]
 ];
 /* ---- GENERATED:END ---- */
@@ -1724,6 +1764,84 @@ const SERIES={}; Object.entries(RAW).forEach(([k,s])=>{
   if(!rows.length){ sec.hidden=true; return; }
   document.getElementById("harris-list").innerHTML=rows.join("");
   document.getElementById("harris-note").textContent=rows.length+" cuts where Brian is not first";
+})();
+/* ---- hail Marys: HAIL rows are [who, place, day, score, others' median, others] ---- */
+(function(){
+  const cnt={}; ORDER.forEach(n=>{cnt[n]=0;});
+  HAIL.forEach(h=>{ if(cnt[h[0]]!==undefined) cnt[h[0]]++; });
+  const last=HAIL.length;
+  document.getElementById("hail-note").textContent=last+" taps, "+ORDER.filter(n=>cnt[n]).length+" players";
+  document.getElementById("hailrows").innerHTML=ORDER.slice().sort((a,b)=>cnt[b]-cnt[a]).map(n=>
+    '<tr data-p="'+n+'"><td>'+n+'</td><td class="key kw">'+cnt[n]+'</td><td class="dim">'+HAILN[n]+'</td><td>'+(100*cnt[n]/HAILN[n]).toFixed(2)+'%</td></tr>').join("");
+  document.getElementById("haillist").innerHTML=HAIL.slice(0,10).map(h=>
+    '<li><div class="bw-h"><b>'+h[1]+'</b><span>'+h[0]+' '+h[3]+'</span><em>'+h[2]+'</em></div>'
+    +'<p>The other '+h[5]+' had a median of '+h[4]+'.</p></li>').join("");
+})();
+/* ---- Luke's worst losses and everyone's worst guesses (LUKE, LASTP, BAD, BADN come from the build) ---- */
+(function(){
+  const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  const rate=n=>100*LASTP[n][0]/LASTP[n][1];
+  const rank=ORDER.slice().sort((a,b)=>rate(b)-rate(a));
+  document.getElementById("luke-lede").innerHTML=
+    "Luke finishes <b>last</b> on "+rate("Luke").toFixed(1)+"% of the days he plays, "
+    +(rank[0]==="Luke"?"the highest rate in the group":"number "+(rank.indexOf("Luke")+1)+" in the group")
+    +". Below are his eight biggest gaps to the winner, each with the one tap that did the most damage.";
+  document.getElementById("luke-note").textContent=LASTP.Luke[0]+" last places";
+  document.getElementById("lastrows").innerHTML=rank.map(n=>
+    '<tr data-p="'+n+'"><td>'+n+'</td><td class="key kw">'+LASTP[n][0]+'</td><td class="dim">'+LASTP[n][1]+'</td><td>'+rate(n).toFixed(1)+'%</td></tr>').join("");
+  document.getElementById("lukelist").innerHTML=LUKE.map(r=>
+    '<li><div class="bw-h"><b>'+r[0]+'</b><span>'+r[1]+'</span><em>'+r[4]+' behind '+r[2]+' ('+r[3]+')</em></div>'
+    +(r[6]?'<p>Worst tap: <b>'+esc(r[6])+'</b>, '+r[7]+'.</p>':'')+'</li>').join("");
+
+  const kmRange=a=>a<=0?[6358,null]:[1200*Math.log(100/(a+.5)),1200*Math.log(100/(a-.5))];
+  const fmtKm=v=>(Math.round(v/100)*100).toLocaleString("en-US");
+  const kmText=a=>{const r=kmRange(a); return r[1]===null?fmtKm(r[0])+"+ km":fmtKm(r[0])+" to "+fmtKm(r[1])+" km";};
+  // what the chat said about each one, by "day|place" -- hand-written, so new bad taps simply show no note
+  const CLUE={
+    "22 May|Ascension Island":"<b>The chat:</b> Gabe's verdict was &ldquo;Wrong ocean.&rdquo; Brett had put his pin near Cape Verde, called it pure luck, and still scored 54 &mdash; the best round 5 of the day. Brian's answer to &ldquo;How does one get a 0?&rdquo; was one word and a screenshot: &ldquo;This.&rdquo;",
+    "26 Oct|Yaren":"<b>The chat:</b> Brian replied with a single full stop. Drew had only known the right ocean, and Danny said Nauru is &ldquo;so far from everything.&rdquo; Gabe asked if a 0 was even possible, then said he had &ldquo;saved Harris a search for next time.&rdquo;",
+    "30 Oct|Hefei":"<b>The chat:</b> Brian explained it himself: &ldquo;China and Chile are not close to each other,&rdquo; and, &ldquo;MapTap is a dangerous game without glasses.&rdquo; So the pin went to Chile. Hefei's exact opposite side of the planet is in Argentina, right next door. Brett: &ldquo;Found Harris's weakness.&rdquo;",
+    "27 Apr|Lom\u00e9":"<b>The chat:</b> &ldquo;I conflated Togo and Tonga,&rdquo; Brian said, adding that he had &ldquo;a reasonably close guess to where Tonga is actually.&rdquo; Tonga is on the other side of the world. Gabe had first guessed a misclick: &ldquo;A 1?&rdquo;",
+    "14 Dec|Paramaribo":"<b>The chat:</b> Gabe called it &ldquo;a finger slip&rdquo; and Brett went with &ldquo;Woah Mr Harris.&rdquo; On 21 Dec Brian offered an explanation of sorts: &ldquo;occasionally I think Suriname is in Southeast Asia.&rdquo;",
+    "12 Jul|South Tarawa":"<b>The chat:</b> Drew posted a screenshot of the site misbehaving (&ldquo;We got issues this morning&rdquo;). Brett's diagnosis: &ldquo;Harris gets a 4 and the whole game shuts down.&rdquo;",
+    "11 May|Curepipe":"<b>The chat:</b> Nothing from Brian. Gabe said he knew Mauritius was &ldquo;islands on the correct side of Africa,&rdquo; and Brett said someone had &ldquo;guessed the wrong side.&rdquo; A 5 suggests Brian was on the wrong side, too.",
+    "4 Sep|Fort-de-France":"<b>The chat:</b> Gabe: &ldquo;Harris is on one island and forgot where other islands are.&rdquo; Danny's theory was French Polynesia, &ldquo;about as far from Martinique as one can get.&rdquo; Brian's own contribution, hours later, was just the word &ldquo;Mauritius.&rdquo;",
+    "20 Jul|Grytviken":"<b>The chat:</b> Gabe got a 99 on the same round and credited &ldquo;Dr David Attenborough.&rdquo; Brett asked for an explanation of how he knew. Nobody has explained where Brian put his pin.",
+    "26 Jun|Port Vila":"<b>The chat:</b> Silent. Brian finished fifth of six that day, and Brett won it &mdash; one of the wins that got his own section."
+  };
+  // invented, and labelled as such: what he might have been thinking where the chat does not say
+  const THEORY={
+    "22 May|Ascension Island":"Pressed &ldquo;Ascension&rdquo; and went to where the Ascension happened: Jerusalem.",
+    "26 Oct|Yaren":"Nauru, Nuuk. Easy mistake. One is a Pacific island nation and the other is the capital of Greenland.",
+    "14 Dec|Paramaribo":"It does sound like it belongs next to Palembang.",
+    "12 Jul|South Tarawa":"Tarawa, Tara &mdash; the Hill of Tara, County Meath, Ireland.",
+    "11 May|Curepipe":"Mauritius, Mauritania. Same first six letters, a continent apart on the wrong side of Africa.",
+    "4 Sep|Fort-de-France":"The name has &ldquo;France&rdquo; in it, so he went to France.",
+    "20 Jul|Grytviken":"Sounded Danish, so Denmark. Or South Georgia meant Georgia, and he went to Tbilisi.",
+    "26 Jun|Port Vila":"A Portuguese-sounding port, so Portugal."
+  };
+  const mine=BAD.filter(x=>x[0]==="Brian"), under10=n=>BADN[n][0];
+  const rest=ORDER.filter(n=>n!=="Brian").reduce((s,n)=>s+under10(n),0);
+  document.getElementById("bad-lede").innerHTML=
+    "Brian has <b>"+under10("Brian")+"</b> taps under 10 across "+BADN.Brian[2]+" rounds with a known place. "
+    +"Everyone else combined has "+rest+"."
+    +" A tap of 0 is a pin on the wrong side of the planet.";
+  document.getElementById("badlist").innerHTML=mine.slice(0,10).map(x=>
+    '<li><div class="bw-h"><b>'+esc(x[1])+'</b><span>'+x[4]+'</span><em>'+x[2]+' &#183; round '+x[3]+'</em></div>'
+    +'<p>'+(x[5]===null?'':'The rest of the group had a median of '+x[5]+'.')+'</p>'
+    +(CLUE[x[2]+"|"+x[1].split(",")[0]]?'<p class="clue">'+CLUE[x[2]+"|"+x[1].split(",")[0]]+'</p>':'')
+    +(THEORY[x[2]+"|"+x[1].split(",")[0]]?'<p class="clue theory"><b>Probably maybe:</b> '+THEORY[x[2]+"|"+x[1].split(",")[0]]+'</p>':'')+'</li>').join("");
+  const rows=ORDER.filter(n=>n!=="Brian").map(n=>{
+    const w=BAD.find(x=>x[0]===n);
+    return {n:n,v:w?w[4]:999,h:'<tr data-p="'+n+'"><td>'+n+'</td><td style="text-align:left">'+(w?esc(w[1])+' <span class="dim">'+w[2]+'</span>':'nothing under 20')
+      +'</td><td class="key kw">'+(w?w[4]:'&#8212;')+'</td><td class="dim">'+BADN[n][0]+'</td><td class="dim">'+BADN[n][1]+'</td></tr>'};
+  }).sort((a,b)=>a.v-b.v);
+  document.getElementById("badrows").innerHTML=rows.map(r=>r.h).join("");
+
+  const sd=BAD.filter(x=>x[0]!=="Brian"&&x[4]<10);
+  document.getElementById("bad-rest").innerHTML=sd.length
+    ?"Everyone else's single digits: "+sd.map(x=>x[0]+" "+x[4]+" on "+esc(x[1])+" ("+x[2]+")").join("; ")+"."
+    :"Nobody else has a tap under 10.";
 })();
 const OWNCOL={Brian:"var(--o-brian)",Gabe:"var(--o-gabe)",Drew:"var(--o-drew)",Zach:"var(--o-zach)",
  Brett:"var(--o-brett)",Luke:"var(--o-luke)",Danny:"var(--o-danny)"};
@@ -2272,7 +2390,7 @@ function drawDaily(){
   const X=i=>ml+iw*i/(NDAYS-1);
   const Y=v=>mt+ih-((Math.max(lo,Math.min(hi,v))-lo)/(hi-lo))*ih;
   const ticks=MODE==="roll"?[760,820,880,940,1000]:[600,700,800,900,1000];
-  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Daily Maptap scores for all seven players across 272 puzzles, ${MODE==="roll"?"as a 7-day rolling average":"day by day"}.">`;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Daily Maptap scores for all seven players across 274 puzzles, ${MODE==="roll"?"as a 7-day rolling average":"day by day"}.">`;
   ticks.forEach(t=>{
     s+=`<line x1="${ml}" y1="${Y(t)}" x2="${W-mr}" y2="${Y(t)}" stroke="var(--contour-2)" stroke-width="1"/>`;
     s+=`<text x="${ml-9}" y="${Y(t)+4}" text-anchor="end" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace" font-size="10.5">${t}</text>`;
